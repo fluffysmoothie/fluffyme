@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rian • Personal Website</title>
+  <meta name="description" content="Rian's personal website – profile, projects, and contact." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E✨%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --card: #111823;
+      --muted: #b8c2cc;
+      --text: #e6edf3;
+      --accent: #7c5cff;
+      --accent-2: #41d1ff;
+      --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    :root.light{
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --muted: #53627a;
+      --text: #0d1623;
+      --accent: #6b4eff;
+      --accent-2: #0ea5e9;
+      --shadow: 0 10px 30px rgba(10, 70, 140, .12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1000px; margin-inline:auto; padding:24px}
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom:1px solid color-mix(in srgb, var(--muted) 20%, transparent)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .brand .logo{width:34px; height:34px; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; border-radius:12px; box-shadow: var(--shadow)}
+    .links{display:flex; gap:14px; flex-wrap:wrap}
+    .links a{padding:8px 12px; border-radius:999px; border:1px solid color-mix(in srgb,var(--muted) 30%, transparent)}
+    .links a:hover{border-color: color-mix(in srgb, var(--accent) 50%, transparent)}
+    .icon-btn{all:unset; cursor:pointer; border-radius:12px; padding:8px 10px; border:1px solid color-mix(in srgb,var(--muted) 30%, transparent)}
+    .icon-btn:focus{box-shadow:var(--ring)}
+
+    .hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:26px; align-items:center; padding:40px 0}
+    .hero h1{font-size: clamp(28px, 5vw, 48px); line-height:1.1; margin:0 0 10px}
+    .hero p{margin:0 0 18px; color:var(--muted)}
+    .badge{display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px; background: color-mix(in srgb, var(--card) 70%, transparent); border:1px solid color-mix(in srgb, var(--muted) 20%, transparent); font-weight:600}
+    .cta{display:flex; gap:14px; flex-wrap:wrap; margin-top:14px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:14px; border:1px solid color-mix(in srgb,var(--muted) 30%, transparent); font-weight:700}
+    .btn.primary{background: linear-gradient(135deg, color-mix(in srgb,var(--accent) 92%, white 8%), var(--accent-2)); color:white; border:none; box-shadow: var(--shadow)}
+    .btn:hover{transform: translateY(-1px)}
+
+    .panel{background: var(--card); border:1px solid color-mix(in srgb, var(--muted) 20%, transparent); border-radius: var(--radius); box-shadow: var(--shadow)}
+
+    .card-grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .card{padding:18px}
+    .card h3{margin:4px 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted)}
+
+    .section{padding:32px 0}
+    .section h2{margin:0 0 14px; font-size: clamp(20px, 3.3vw, 28px)}
+    .kpis{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px}
+    .kpi{padding:16px; text-align:center}
+    .kpi .num{font-size:28px; font-weight:800}
+    .kpi .lbl{color:var(--muted)}
+
+    .footer{margin:30px 0 10px; text-align:center; color:var(--muted)}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .card-grid{grid-template-columns:1fr 1fr}
+      .kpis{grid-template-columns:1fr 1fr 1fr}
+    }
+    @media (max-width:640px){
+      .card-grid{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Rian home">
+        <span class="logo">R</span>
+        <span>Rian</span>
+      </a>
+      <nav class="links" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme">🌗</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="hero">
+      <div>
+        <span class="badge">👋 Hi, I’m Rian</span>
+        <h1>Builder, learner, and gamer. I like making cool stuff on the web.</h1>
+        <p>
+          This is my corner of the internet. I’m exploring web dev, security (the ethical kind!), and game worlds like Minecraft and Valorant.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See Projects →</a>
+          <a class="btn" href="#contact">Say Hello</a>
+        </div>
+      </div>
+      <div class="panel" style="padding:18px">
+        <div class="panel" style="padding:0; overflow:hidden">
+          <svg viewBox="0 0 600 360" width="100%" height="100%" role="img" aria-label="Abstract hero art">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--accent)"/>
+                <stop offset="100%" stop-color="var(--accent-2)"/>
+              </linearGradient>
+              <filter id="blur"><feGaussianBlur stdDeviation="10"/></filter>
+            </defs>
+            <rect width="600" height="360" fill="rgba(0,0,0,.0)"/>
+            <circle cx="120" cy="120" r="90" fill="url(#g1)" filter="url(#blur)" opacity="0.8"/>
+            <circle cx="420" cy="80" r="70" fill="url(#g1)" opacity="0.5"/>
+            <circle cx="360" cy="260" r="120" fill="url(#g1)" opacity="0.35"/>
+            <g fill="none" stroke="url(#g1)" opacity="0.7">
+              <path d="M0,220 C120,140 220,280 340,220 S520,160 600,220" stroke-width="2"/>
+              <path d="M0,260 C120,180 230,300 340,260 S520,200 600,260" stroke-width="1"/>
+            </g>
+          </svg>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:12px">
+          <div class="panel kpi">
+            <div class="num" id="yearNum">2025</div>
+            <div class="lbl">Year</div>
+          </div>
+          <div class="panel kpi">
+            <div class="num">3</div>
+            <div class="lbl">Projects</div>
+          </div>
+          <div class="panel kpi">
+            <div class="num">∞</div>
+            <div class="lbl">Learning</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Featured Projects</h2>
+      <div class="card-grid">
+        <article class="panel card">
+          <h3>Simple Portfolio</h3>
+          <p>A clean, responsive personal site built with pure HTML/CSS/JS (you’re viewing it!).</p>
+        </article>
+        <article class="panel card">
+          <h3>Mini Blog</h3>
+          <p>Markdown-like posts rendered on the client side. (Coming soon)</p>
+        </article>
+        <article class="panel card">
+          <h3>Fun Web Toy</h3>
+          <p>A small JavaScript canvas experiment—particles, colors, and motion. (WIP)</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills & Tools</h2>
+      <div class="card-grid">
+        <div class="panel card"><h3>Web</h3><p>HTML, CSS, JavaScript, Responsive Design</p></div>
+        <div class="panel card"><h3>Security</h3><p>OWASP basics, CTFs, TryHackMe labs</p></div>
+        <div class="panel card"><h3>Tools</h3><p>VS Code, Git/GitHub, Browser DevTools</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="panel card">
+        <p>Want to say hi or collaborate? Reach me at:</p>
+        <p style="margin:8px 0 0"><strong>Email:</strong> <a href="mailto:you@example.com">you@example.com</a> &nbsp;•&nbsp; <strong>Discord:</strong> yourhandle</p>
+        <p style="margin:8px 0 0"><strong>Socials:</strong> <a href="#">YouTube</a> · <a href="#">Twitter</a> · <a href="#">GitHub</a></p>
+      </div>
+    </section>
+
+    <p class="footer">© <span id="year">2025</span> Rian. Built with love and a tiny bit of JavaScript.</p>
+  </main>
+
+  <script>
+    // Theme: respect system, allow toggle
+    const root = document.documentElement;
+    const pref = localStorage.getItem('theme');
+    const mql = window.matchMedia('(prefers-color-scheme: light)');
+    const apply = (mode) => {
+      root.classList.toggle('light', mode === 'light');
+      localStorage.setItem('theme', mode);
+    };
+    apply(pref || (mql.matches ? 'light' : 'dark'));
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      apply(root.classList.contains('light') ? 'dark' : 'light');
+    });
+
+    // Year display
+    const y = new Date().getFullYear();
+    document.getElementById('year').textContent = y;
+    document.getElementById('yearNum').textContent = y;
+
+    // Smooth anchor scroll (native behavior improved on older browsers)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
